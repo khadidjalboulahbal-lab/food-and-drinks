@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Food and Drinks: thirteen words</title>
+<style>
+:root{--bg:#F7F7F8;--card:#fff;--lav:#CFEFFF;--vio:#0B2D63;--gold:#FFB800;--ink:#1A2A44;--ok:#0DAA4A;--bad:#EE2230;--blue:#0A74FF;--on-vio:#fff;--band:#0B2D63;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1A2A44;--card:#0B2D63;--lav:#1A2A44;--vio:#00A9FF;--ink:#F7F7F8;--on-vio:#0B2D63}}
+:root[data-theme="dark"]{--bg:#1A2A44;--card:#0B2D63;--lav:#1A2A44;--vio:#00A9FF;--ink:#F7F7F8;--on-vio:#0B2D63}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--band);color:#fff;padding:22px 16px 18px}
+.wrap{max-width:680px;margin:0 auto}
+header .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+h1{font:700 1.9rem/1.1 Georgia,"Times New Roman",serif;margin:0}
+header p{margin:4px 0 0;opacity:.8;font-size:.95rem}
+.pts{background:var(--gold);color:#1A2A44;font-weight:800;border-radius:999px;padding:6px 14px;white-space:nowrap}
+main{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps button{flex:1;padding:8px 2px;border:0;border-bottom:4px solid var(--lav);background:none;color:var(--ink);font:inherit;font-size:.8rem;cursor:pointer;opacity:.7}
+.steps button[aria-current="true"]{border-color:var(--blue);opacity:1;font-weight:700}
+.steps button.done{border-color:var(--ok)}
+.panel{background:var(--card);border:1px solid var(--lav);border-radius:14px;padding:20px}
+h2{font:700 1.3rem/1.2 Georgia,serif;margin:0 0 4px;color:var(--vio)}
+.hint{margin:0 0 14px;opacity:.75;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px}
+.tile{position:relative;padding:14px 6px;border:2px solid var(--lav);background:var(--bg);color:var(--ink);border-radius:12px;font:inherit;font-weight:600;cursor:pointer;text-align:center}
+.tile .ic{display:block;font-size:2.2rem;line-height:1.2}
+.tile[aria-pressed="true"]{border-color:var(--blue)}
+.tile.seen::after{content:"✓";position:absolute;top:4px;right:8px;color:var(--ok);font-weight:800}
+.detail{margin-top:16px;border-top:1px solid var(--lav);padding-top:16px}
+.wd{font:700 2.4rem/1 Georgia,serif;color:var(--vio)}
+.ph{opacity:.7;margin-left:8px;font-size:1rem;font-family:system-ui}
+.def{margin:8px 0 4px;font-style:italic;opacity:.85}
+.line{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 14px;border:0;border-left:4px solid var(--gold);background:var(--lav);color:var(--ink);border-radius:8px;font:inherit;cursor:pointer}
+.line b{color:var(--vio)}
+.btn{padding:11px 20px;border:0;border-radius:10px;background:var(--gold);color:#1A2A44;font:inherit;font-weight:800;cursor:pointer}
+.btn.sec{background:var(--lav);color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:default}
+.bar{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:8px}
+.big{font-size:1.35rem;margin:6px 0 14px}
+.blank{display:inline-block;min-width:4em;border-bottom:3px solid var(--gold);text-align:center;color:var(--vio);font-weight:800}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:10px 16px;border:2px solid var(--lav);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.chip.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.no{border-color:var(--bad);color:var(--bad)}
+.ans{min-height:3.4rem;border:2px dashed var(--lav);border-radius:10px;padding:8px;margin-bottom:12px;display:flex;flex-wrap:wrap;gap:8px}
+.chip.in{border-color:var(--blue)}
+.rule{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;font-size:.85rem}
+.rule div{background:var(--lav);border-radius:8px;padding:8px}
+.rule b{display:block;color:var(--vio);font-size:1rem}
+.msg{min-height:1.6em;margin-top:10px;font-weight:700}
+.msg.ok{color:var(--ok)}.msg.no{color:var(--bad)}
+input[type=text]{width:100%;padding:12px;border:2px solid var(--lav);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.sum{text-align:center}.sum .wd{font-size:3rem}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.tile,.chip,.btn{transition:transform .1s}.tile:active,.chip:active,.btn:active{transform:scale(.96)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div><h1>Food and Drinks</h1><p>Thirteen words for cooking and eating · A2</p></div><div class="pts" id="pts">0 pts</div></div></header>
+<main>
+<div class="steps" id="steps"></div>
+<div class="panel" id="panel"></div>
+</main>
+<script>
+const V=[
+{w:"bake",i:"🎂",p:"/beɪk/",n:"(v.)",d:"To cook bread or cakes in an oven.",s:["I'm going to bake a cake for my mum's birthday.","My grandmother bakes bread every Friday."]},
+{w:"fry",i:"🍳",p:"/fraɪ/",n:"(v.)",d:"To cook food in hot oil in a pan.",s:["Can you fry some eggs for breakfast?","They're going to fry fish for dinner."]},
+{w:"boil",i:"🍝",p:"/bɔɪl/",n:"(v.)",d:"To cook food in very hot water.",s:["Boil the pasta for ten minutes.","She's going to boil some vegetables for the soup."]},
+{w:"grill",i:"🥩",p:"/ɡrɪl/",n:"(v.)",d:"To cook meat or fish over a fire or under strong heat.",s:["We're going to grill some meat in the garden.","My dad likes to grill fish on the weekend."]},
+{w:"roast",i:"🍗",p:"/roʊst/",n:"(v.)",d:"To cook meat or vegetables in an oven for a long time.",s:["We roast a chicken every Sunday.","Are you going to roast the potatoes?"]},
+{w:"snack",i:"🥨",p:"/snæk/",n:"(n.)",d:"A small amount of food you eat between meals.",s:["I always have a snack after school.","Apples are a healthy snack."]},
+{w:"brunch",i:"🥞",p:"/brʌntʃ/",n:"(n.)",d:"A late breakfast and early lunch together.",s:["We're going to have brunch at a café on Saturday.","Brunch is usually at eleven o'clock."]},
+{w:"dessert",i:"🍨",p:"/dɪˈzɜːrt/",n:"(n.)",d:"Something sweet you eat at the end of a meal.",s:["What are we going to have for dessert?","My favourite dessert is chocolate cake."]},
+{w:"salt",i:"🧂",p:"/sɔːlt/",n:"(n.)",d:"A white powder from the sea that you put on food.",s:["This soup needs more salt.","Don't put too much salt on your chips."]},
+{w:"pepper",i:"🌶️",p:"/ˈpɛpər/",n:"(n.)",d:"A black or white powder that makes food a little hot.",s:["Can you pass the salt and pepper, please?","I'm going to add some pepper to the sauce."]},
+{w:"delicious",i:"😋",p:"/dɪˈlɪʃəs/",n:"(adj.)",d:"With a very good taste.",s:["Your couscous is delicious!","This dessert looks delicious."]},
+{w:"starving",i:"🍽️",p:"/ˈstɑːrvɪŋ/",n:"(adj.)",d:"Very, very hungry.",s:["I didn't have lunch. I'm starving!","The children are starving after football practice."]},
+{w:"thirsty",i:"💧",p:"/ˈθɜːrsti/",n:"(adj.)",d:"Needing something to drink.",s:["It's hot today. I'm very thirsty.","Are you thirsty? I'm going to make some juice."]}];
+// [correct answer, other verb, icon, sentence]  correct answer = be + going to + verb
+const PG=[
+["'m going to bake","fry","🎂","I ___ a cake for my sister's birthday."],
+["'s going to fry","boil","🍳","Dad ___ some eggs for breakfast."],
+["'re going to grill","bake","🥩","We ___ meat in the garden on Friday."],
+["'s going to boil","roast","🍝","She ___ the pasta for ten minutes."],
+["'re going to roast","fry","🍗","They ___ a big chicken for the family dinner."],
+["isn't going to fry","grill","🐟","He ___ the fish. It's not healthy!"],
+["aren't going to bake","boil","🍞","We ___ bread this weekend. We're going to buy it."]];
+const BES=s=>s.startsWith("'m")?["'m","'s","'re"]:s.startsWith("isn't")||s.startsWith("aren't")?["isn't","aren't","'m not"]:["'m","'s","'re"];
+const opts=q=>{const be=BES(q[0]),v=q[0].split(" ").pop();return [v,q[1]].flatMap(x=>be.map(b=>b+" going to "+x))};
+const BU=[
+["I'm","going to","have","pizza","tonight"],
+["She's","going to","bake","a cake","for dessert"],
+["We","aren't going to","eat out","this weekend"],
+["Are","you","going to","cook","dinner tonight?"],
+["They're","going to","have","brunch","on Saturday"],
+["Is","your father","going to","grill","the fish?"]];
+const NAMES=["Words","Plan the meal","Build"];
+const RULE=`<div class="rule"><div><b>I'm · he's / she's · we're / they're</b>+ going to + verb</div><div><b>isn't · aren't · 'm not</b>+ going to + verb</div></div>`;
+let hide=false,streak=0,spelled=new Set(),step=0,pts=0,done=new Set(),seen=new Set(),sel=null,r=0,miss=false,order=[];
+const $=id=>document.getElementById(id);
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+let usVoice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices().filter(v=>/^en[-_]US/i.test(v.lang));const pref=["Google US English","Samantha","Microsoft Aria","Microsoft Jenny","Microsoft Zira","Alex"];usVoice=pref.map(n=>vs.find(v=>v.name.includes(n))).find(Boolean)||vs[0]||null}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";if(usVoice)u.voice=usVoice;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function add(n){pts+=n;$("pts").textContent=pts+" pts"}
+function head(){$("steps").innerHTML=NAMES.map((n,i)=>`<button class="${done.has(i)?"done":""}" aria-current="${i===step}" data-go="${i}">${i+1}. ${n}</button>`).join("")}
+function go(i){step=i;r=0;miss=false;streak=0;[s0,s1,s2][i]();head()}
+function fin(i){done.add(i);head()}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(+g.dataset.go)});
+function nav(next,en){return `<div class="bar"><button class="btn sec" data-go="${Math.max(step-1,0)}" ${step?"":"disabled"}>Back</button><button class="btn" data-go="${next}" ${en?"":"disabled"}>Continue</button></div>`}
+function fb(ok,t){$("m").className="msg "+(ok?"ok":"no");$("m").textContent=t}
+function wire(sel,fn){document.querySelectorAll(sel).forEach(b=>b.onclick=()=>fn(b))}
+function result(t,h,next,i){$("panel").innerHTML=`<h2>${t}</h2><p class="hint">${h}</p>${RULE}${nav(next,true)}`;fin(i)}
+const punct=s=>/[?!.]$/.test(s)?s:s+".";
+const fill=(s,a)=>{const x=s.replace(" ___",a.startsWith("'")?a:" "+a);return x.charAt(0).toUpperCase()+x.slice(1)};
+
+function s0(){
+$("panel").innerHTML=`<h2>Meet the words</h2><p class="hint">Tap each word. Read the meaning and tap a sentence to hear it. Then test yourself.</p><button class="btn sec" id="tg" style="margin-bottom:12px">${hide?"Show the words":"Quiz mode: hide the words"}</button>
+<div class="grid">${V.map((v,i)=>`<button class="tile ${seen.has(i)?"seen":""}" aria-pressed="${sel===i}" data-w="${i}"><span class="ic">${v.i}</span>${hide&&!spelled.has(i)?"?":v.w}</button>`).join("")}</div>
+<div class="detail" id="d"></div>${nav(1,seen.size===V.length)}`;
+$("tg").onclick=()=>{hide=!hide;s0()};
+if(sel!==null)detail(sel);
+wire("[data-w]",b=>{sel=+b.dataset.w;seen.add(sel);if(!hide)say(V[sel].w);s0();if(seen.size===V.length)fin(0)})}
+function detail(i){const v=V[i],hid=hide&&!spelled.has(i);
+$("d").innerHTML=`<div class="wd">${hid?"?":v.w}<span class="ph">${hid?"":v.p+" "+(v.n||"")}</span></div><p class="def">${v.d}</p>`+v.s.map(t=>`<button class="line" data-s="${t}">${t.replace(new RegExp(v.w,"i"),m=>hid?"___":"<b>"+m+"</b>")}</button>`).join("")+`<p class="hint" style="margin:14px 0 6px">Test yourself: type the word.</p><div class="opts"><input type="text" id="sp" placeholder="Type the word" autocomplete="off" style="flex:1;min-width:140px"><button class="btn" id="spb">Check</button></div><div class="msg" id="m"></div>`;
+wire("[data-s]",b=>{if(!hid)say(b.dataset.s)});
+const sp=$("sp");
+function cs(){const x=sp.value.trim().toLowerCase().replace(/^an? /,"");if(!x)return fb(0,"Type the word first.");
+if(x===v.w){if(!spelled.has(i)){spelled.add(i);add(5)}if(hid)detail(i);say(v.w);fb(1,"Correct. +5 points the first time.")}
+else{sp.classList.add("shake");setTimeout(()=>sp.classList.remove("shake"),400);fb(0,"It starts with “"+v.w[0]+"” and has "+v.w.length+" letters.")}}
+$("spb").onclick=cs;sp.onkeydown=e=>{if(e.key==="Enter")cs()}}
+
+function s1(){
+if(r===0)order=sh(PG);
+if(r>=order.length)return result("Plan learned.","Use am / is / are + going to + verb for plans. Check the subject, then think: how do we cook it?",2,1);
+const q=order[r];
+$("panel").innerHTML=`<h2>Plan the meal</h2><p class="hint">Question ${r+1} of ${order.length}. Choose the right form <b>and</b> the right cooking verb.</p>${RULE}<div class="ic" style="font-size:3.4rem;text-align:center">${q[2]}</div><p class="hint" style="text-align:center">Streak: ${streak} ${streak>=3?"🔥 +5 bonus":""}</p><div class="big" id="sn" style="text-align:center">${q[3].replace("___",'<span class="blank">&nbsp;</span>')}</div>
+<div class="opts" style="justify-content:center">${sh(opts(q)).map(f=>`<button class="chip" data-o="${f}">${f}</button>`).join("")}</div><div class="msg" id="m"></div>`;
+wire("[data-o]",b=>{
+const o=b.dataset.o;
+if(o===q[0]){b.classList.add("ok");const t=fill(q[3],q[0]);$("sn").textContent=t;if(!miss){add(10);streak++;if(streak>=3)add(5)}miss=false;say(t);fb(1,"Correct.");r++;setTimeout(s1,1300)}
+else{miss=true;streak=0;b.classList.add("no","shake");b.disabled=true;
+const vOk=o.split(" ").pop()===q[0].split(" ").pop();
+fb(0,vOk?"Right verb! Now check the subject: I am, he/she is, we/they are.":"Look at the picture. How do we cook it?")}})}
+
+let pool=[],ans=[];
+function s2(){
+if(r>=BU.length){fin(2);return end()}
+if(!pool.length&&!ans.length){pool=sh(BU[r].map((x,i)=>i));say(punct(BU[r].join(" ")))}
+drawB()}
+function drawB(){const t=BU[r];
+$("panel").innerHTML=`<h2>Build the sentence</h2><p class="hint">Sentence ${r+1} of ${BU.length}. Listen, then tap the words in order. Tap a word above to remove it.</p>
+<div class="opts" style="margin-bottom:12px"><button class="btn sec" id="ls">🔊 Listen</button><button class="btn sec" id="hi">💡 Hint</button></div>
+<div class="ans">${ans.map(i=>`<button class="chip in" data-r="${i}">${t[i]}</button>`).join("")}</div>
+<div class="opts">${pool.map(i=>`<button class="chip" data-p="${i}">${t[i]}</button>`).join("")}</div>
+<div class="bar"><button class="btn sec" id="rs">Reset</button><button class="btn" id="ck" ${pool.length?"disabled":""}>Check</button></div><div class="msg" id="m"></div>`;
+wire("[data-p]",b=>{const i=+b.dataset.p;pool=pool.filter(x=>x!==i);ans.push(i);drawB()});
+wire("[data-r]",b=>{const i=+b.dataset.r;ans=ans.filter(x=>x!==i);pool.push(i);drawB()});
+$("ls").onclick=()=>say(punct(t.join(" ")));
+$("hi").onclick=()=>{miss=true;if(!ans.every((v,k)=>v===k)){pool=sh(t.map((x,i)=>i));ans=[]}const k=ans.length;if(k<t.length){pool=pool.filter(x=>x!==k);ans.push(k)}drawB()};
+$("rs").onclick=()=>{pool=sh(t.map((x,i)=>i));ans=[];drawB()};
+$("ck").onclick=()=>{
+if(ans.map(i=>t[i]).join(" ")===t.join(" ")){if(!miss)add(15);miss=false;const f=punct(t.join(" "));say(f);fb(1,"Correct: "+f);r++;pool=[];ans=[];setTimeout(s2,1700)}
+else{miss=true;fb(0,"Not yet. Start with who: I'm, She's, We… Questions start with Are or Is. Time words like “tonight” go at the end.")}}}
+
+function end(){$("panel").innerHTML=`<div class="sum"><div class="ic" style="font-size:3rem">🏆</div><div class="wd">${pts} points</div><p>You know thirteen food words and can talk about your food plans with “going to”.</p><button class="btn" id="ag">Start again</button></div>`;$("ag").onclick=()=>{done=new Set();seen=new Set();spelled=new Set();hide=false;sel=null;pts=0;add(0);go(0)}}
+go(0);
+</script>
+</body>
+</html>
